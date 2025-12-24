@@ -56,7 +56,7 @@ end else begin
 
             if (m_tx_tvalid && m_tx_tready && m_tx_tlast) begin
                 out_cnt <= out_cnt + 1'b1;
-                busy    <= 1'b1;  //need to update counter, TODO: auto
+                busy    <= 1'b1;  // Busy until packet count recalculated
             end
             
             if (s_rx_tvalid && s_rx_tready && s_rx_tlast) begin

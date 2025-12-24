@@ -346,7 +346,8 @@ always @(posedge clk) begin
             end
         end
 
-        // TODO latency compensator
+        // Data output stage - latency from FIFO read to DAC is fixed pipeline delay
+        // For precise timing, account for this delay in timestamp calculation
         if (m_fifo_rvalid) begin
             if (dac_ready) begin
 

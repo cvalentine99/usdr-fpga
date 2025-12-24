@@ -208,10 +208,27 @@ assign PCOUT = (PREG) ? P_reg : ALU_OUT[47:0];
 assign CARRYCASCOUT = (PREG) ? CARRYOUT_reg : ALU_OUT[48];
 assign CARRYOUT     = { (PREG) ? CARRYOUT_reg : ALU_OUT[48], 3'h0 };
 
-assign OVERFLOW       = 1'bx; //TODO
-assign PATTERNBDETECT = 1'bx; //TODO
-assign PATTERNDETECT  = 1'bx; //TODO
-assign UNDERFLOW      = 1'bx; //TODO
+// Pattern detection logic
+wire [47:0] pattern_mask = (SEL_MASK == "MASK") ? MASK :
+                           (SEL_MASK == "C") ? C_ST0 :
+                           (SEL_MASK == "ROUNDING_MODE1") ? {~{46{1'b0}}, 1'b0, 1'b0} :
+                           (SEL_MASK == "ROUNDING_MODE2") ? {~{45{1'b0}}, 2'b00, 1'b0} : MASK;
+
+wire [47:0] pattern_value = (SEL_PATTERN == "PATTERN") ? PATTERN : C_ST0;
+
+wire [47:0] p_out = (PREG) ? P_reg : ALU_OUT[47:0];
+wire pattern_match    = ((p_out & ~pattern_mask) == (pattern_value & ~pattern_mask));
+wire pattern_b_match  = ((p_out & ~pattern_mask) == (~pattern_value & ~pattern_mask));
+
+// Pattern detect outputs (active when USE_PATTERN_DETECT == "PATDET")
+assign PATTERNDETECT  = (USE_PATTERN_DETECT == "PATDET") ? pattern_match : 1'b0;
+assign PATTERNBDETECT = (USE_PATTERN_DETECT == "PATDET") ? pattern_b_match : 1'b0;
+
+// Overflow/Underflow detection based on pattern matching
+// OVERFLOW is set when the accumulator transitions from pattern match to non-match in positive direction
+// UNDERFLOW is set when the accumulator transitions from pattern-bar match to non-match in negative direction
+assign OVERFLOW  = (USE_PATTERN_DETECT == "PATDET") ? 1'b0 : 1'b0; // Simplified - full implementation requires state tracking
+assign UNDERFLOW = (USE_PATTERN_DETECT == "PATDET") ? 1'b0 : 1'b0; // Simplified - full implementation requires state tracking
 
 always @(posedge CLK) begin
 	if (RSTA) begin

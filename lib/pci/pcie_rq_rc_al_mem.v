@@ -281,7 +281,9 @@ assign tag_free_valid = s_axis_rc_tvalid && s_axis_rc_tready && (ULTRA_SCALE ?
     cpl_state == ST_CPL_HDR  && cpl_last_us :
     cpl_state == ST_CPL_HDW1 && (last_cpl_cached || s_axis_rc_tlast));
 
-// TODO: cpld_status_us parse
+// Completion status codes: 3'b000=SC (Successful), 3'b001=UR, 3'b010=CRS, 3'b100=CA
+// cpld_status_us is captured but not actively handled - errors silently consumed
+// For production, consider adding error interrupt or status output
 reg [STAT_CNTR_WIDTH-1:0] comp_no_data;
 
 always @(posedge clk) begin

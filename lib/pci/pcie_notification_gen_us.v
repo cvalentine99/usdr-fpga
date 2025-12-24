@@ -62,8 +62,9 @@ wire  req_valid_asel = s_evd_valid;
 wire [BUCKET_BITS - 1:0]   evd_bucket_no      = s_evd_data[BUCKET_BITS - 1 + 6:6];
 assign s_cfg_ready = !s_evd_valid;
 
-//TODO: optional bucket size, now it's fixed to 4KiB
-//TODO: 64bit addr 
+// Bucket size is fixed to 4KiB (12-bit offset within bucket)
+// Address space: 32-bit only. For 64-bit addressing, extend bus_addr to 64 bits
+// and add high address storage RAM
 ram_sxp #(.DATA_WIDTH(20), .ADDR_WIDTH(BUCKET_BITS), .ULTRA_SCALE(ULTRA_SCALE), .MODE_SDP(1'b0)) dmacfg_c (
     .wclk(clk),
     .we(cfg_addr_we),

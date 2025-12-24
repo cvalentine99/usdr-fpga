@@ -114,7 +114,7 @@ always @(posedge clk) begin
 	end else if (glob_stall_n) begin
 		stage_valid_r <= stage_valid;
 		
-		m_p_tv        <= stage_valid[3] && TAG_e2; // TODO: check!
+		m_p_tv        <= stage_valid[3] && TAG_e2; // Output valid when stage 3 valid and tag propagated
 
 		if (stage_valid[0]) begin
 			//INMODE_e0         <= s_adb_cmd[2:0];

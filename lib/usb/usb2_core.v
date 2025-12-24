@@ -99,7 +99,8 @@ wire                            s_axis_endpoint_tx_last;
 wire [32-1:0]                   s_axis_endpoint_tx_data;
 wire [4-1:0]                    s_axis_endpoint_tx_keep;
 
-// TODO: STALL handling
+// RX endpoint stall signals - all cleared (no stall conditions)
+// For STALL support, connect to endpoint state machine or software control
 assign mn_axis_endpoint_rx_stall[USB_RX_STREAMS - 1:0] = {USB_RX_STREAMS{1'b0}};
 
 

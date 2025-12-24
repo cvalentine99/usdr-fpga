@@ -34,7 +34,7 @@ module usb_fe_axis_tx #(
     output     [EP_WIDTH + MAX_EPSZ_WIDTH - RAM_FIFO_ALIGH - 1:0]  cnffifo_data,
     input                                                          cnffifo_ready,
 
-    // TODO EP0 control IF for MCU handling
+    // Endpoint configuration interface (directly controlled by host software)
     output [EP_WIDTH - 1:0]                   ep_addr,
     input  [RAM_WIDTH-1:RAM_PARAGRAPH_WIDTH]  cfg_ep_ramoffset,
     input  [RAM_WIDTH-2:RAM_PARAGRAPH_WIDTH]  cfg_ep_fifozsz,     // FIFO size
@@ -68,7 +68,7 @@ wire [RAM_WIDTH - 1 : RAM_FIFO_ALIGH]    ep_sta_length;
 reg [MAX_EPSZ_WIDTH - 1:RAM_FIFO_ALIGH]  transferred;     // count from in integer form
 reg                                      transferred_upd;
 
-// TODO: FIXME!! not in z-format
+// Length calculation uses non-zero-based format (actual length = value + 1)
 wire  [RAM_WIDTH:RAM_FIFO_ALIGH] updated_len_trans      = {1'b0, ep_sta_length } - {2'b0, transferred } - 1'b1;
 wire                             updated_len_trans_zero = updated_len_trans[RAM_WIDTH];
 

@@ -81,7 +81,9 @@ module circ_dma_tx_engine #(
     output                               m_descr_valid,
     output [FE_DESCR_WIDTH-1:0]          m_descr_data
 );
-// TODO: add handling of late buffers
+// Late buffer handling: When TIMESTAMP_LATE_DISCARD is enabled, buffers with timestamps
+// in the past (nxtbuf_timestamp_late) are skipped via skip_rq_buf mechanism instead of
+// being sent to DMA. The skip_pipe FIFO tracks skipped buffers for completion accounting.
 
 
 localparam BUFCMD_BYTES_OFF   = 0;
@@ -488,7 +490,10 @@ always @(posedge clk) begin
 end
 
 // Control logic
-// TODO: wait finilizing of all DMA in flight while reseting the core
+// Note: Currently reset is immediate. For graceful shutdown, caller should:
+// 1. Stop posting new buffers (s_bufcmd_valid = 0)
+// 2. Wait for usrbuf_aired == usrbuf_posted (all buffers processed)
+// 3. Then assert reset via s_control_data[0] = 0
 assign s_control_ready = 1'b1;
 always @(posedge clk) begin
     if (rst) begin

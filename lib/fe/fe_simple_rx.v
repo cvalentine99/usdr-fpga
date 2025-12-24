@@ -548,7 +548,8 @@ always @(posedge clk) begin
 
     rts_mlowmrk <= (cfg_in_fmt == FMT_DSP) ? dsp_mlowmrk : s_mlowmrk;
 
-    // TODO proper assignment
+    // DSP mode buffer accumulator - tracks FFT output bytes for flow control
+    // Increment of 8 assumes FFT512 (1024 bytes / 128 = 8 beats per FFT)
     if (cfg_in_fmt == FMT_DSP && rxdsp_fft_valid && fft_idx_prev != fft_idx) begin
         if (!rxdsp_fft_last && ~brst_skip) begin
             buffer_acc   <= buffer_acc + 8;

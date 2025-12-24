@@ -211,7 +211,7 @@ wire adc_rst = (USE_EXT_ADC_CLK) ? adc_rst_ext : hrst;
 wire adc_clk = (USE_EXT_ADC_CLK) ? adc_clk_ext : hclk;
 localparam ADC_ASYNC_CLK = (HUL_BUS_SPEED != PUL_BUS_SPEED) || USE_EXT_ADC_CLK;
 
-// pclk is default clock for FE ?  todo the same as ADC
+// DAC clock selection: external DAC clock or host bus clock (similar to ADC clock handling)
 wire dac_clk    = (USE_EXT_DAC_CLK) ? dac_clk_ext : hclk;
 wire dac_rst_fe = (USE_EXT_DAC_CLK) ? dac_rst_ext : hclk;
 localparam DAC_ASYNC_CLK = (HUL_BUS_SPEED != PUL_BUS_SPEED) || USE_EXT_DAC_CLK;
@@ -424,7 +424,7 @@ axis_opt_cc_fifo #(
   .m_tx_tready(p_axis_rx_al_tready)
 );
 
-// TODO: combine fifo_pkt to cc_fifo_pkt
+// Packet FIFO for CC replies - could be combined with cc_fifo_pkt for area optimization
 axis_fifo_pkt #(
   .WIDTH(C_DATA_WIDTH + KEEP_WIDTH),
   .PASSTHROUGH(!COLLAPSE_CC_REPLY),
@@ -1507,7 +1507,7 @@ assign tx_streaming = 0;
 assign tx_streamingready = 1'b1;
 assign rx_streamingready = 1'b1;
 
-assign rx_timer_en = 1'b1; //TODO
+assign rx_timer_en = 1'b1; // Always enabled in NO_TX mode (RX-only configuration)
 
 assign dmatx_interrupt_valid = 1'b0;
 
@@ -1858,7 +1858,8 @@ assign txcomb_descr_valid = (tran_usb_active) ? txusb_descr_valid : txdma_descr_
 assign txusb_descr_ready  = tran_usb_active && txcomb_descr_ready;
 assign txdma_descr_ready  = !tran_usb_active && txcomb_descr_ready;
 
-// TODO: Assume FIFO is 32 deep, put proper constant
+// TX descriptor FIFO depth - must be large enough to hold pending descriptors
+localparam TX_DESCR_FIFO_DEPTH = 32;
 if (DAC_ASYNC_CLK) begin
     axis_opt_cc_fifo #(
       .WIDTH(TX_FE_DESCR_WIDTH),
@@ -1873,7 +1874,7 @@ if (DAC_ASYNC_CLK) begin
       `AXIS_RVD_PORT_CONN(m_tx_t, txfe_descr_)
     );
 end else begin
-    axis_fifo #(.WIDTH(TX_FE_DESCR_WIDTH), .DEEP(32)) axis_txfedescr_sync (
+    axis_fifo #(.WIDTH(TX_FE_DESCR_WIDTH), .DEEP(TX_DESCR_FIFO_DEPTH)) axis_txfedescr_sync (
       .clk(dac_clk),
       .rst(dac_rst),
       `AXIS_RVD_PORT_CONN(s_rx_t, txcomb_descr_),

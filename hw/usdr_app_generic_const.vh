@@ -22,11 +22,12 @@ localparam REG_WR_PNTFY_ACK     = 9;
 localparam REG_WR_FLASHSPI_CMD  = 10;
 localparam REG_WR_FLASHSPI_ADDR = 11;
 
-// Old TX core
-localparam REG_WR_TXDMA_CNF_L   = 12;  // TODO replace
-localparam REG_WR_TXDMA_CNF_T   = 13;  // TODO replace
+// Legacy TX core registers (deprecated - use new TX core registers at 28-31)
+// These are kept for backward compatibility with existing drivers
+localparam REG_WR_TXDMA_CNF_L   = 12;  // Legacy: sample count config
+localparam REG_WR_TXDMA_CNF_T   = 13;  // Legacy: timestamp config
 
-localparam REG_WR_TXDMA_COMB    = 14;  // TODO replace:  TxDMA low 16 bits, TIMER high 16 bits
+localparam REG_WR_TXDMA_COMB    = 14;  // Legacy: TxDMA low 16 bits, TIMER high 16 bits
 localparam REG_INTS             = 15;
 ////////////////////////////////////////////////////
 

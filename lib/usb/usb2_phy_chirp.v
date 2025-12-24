@@ -238,8 +238,8 @@ reg [1:0]  chirp_kj_cnt;
 // 1. Reset => Idle(J)->SE0 (after 2.5us detected as reset) and hold for 10ms -> Idle
 // 2. Suspend after 3ms not sending anything
 // 3. Resume =>  J->K (for 20ms) -> EOP
-// TODO USB2.0 wakeup / suspend
-// >3ms idle => suspended state
+// USB 2.0 suspend/resume: >3ms idle transitions to suspended state
+// Remote wakeup signaling should be implemented for power-managed devices
 
 // T WTCLK should have a value somewhere between 0 and 5.0 ms ( is used to have the device wait for a stable clock )
 //            |   min   |   max    |

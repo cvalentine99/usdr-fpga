@@ -315,7 +315,8 @@ wire [EP_WIDTH - 1:0]     ep_addr2;
 wire [EP_CFG_WIDTH - 1:0] cfg_ep_size2;
 
 //////////////////////////////////////////////////
-// TODO HIGH SPEED / FULL SPEED EP size selection
+// Endpoint configuration: fixed ROM mapping for HS/FS
+// For dynamic speed-dependent EP sizes, extend with cfg_usb_highspeed mux
 // Endpoint configurtion  OFFSET_BUFEERSZ_EPSIZE
 // FIFO RAM format
 // [ RAM_offset / 64][ BUFFER_size / 64 - 1 ][ MAX_EP_SIZE / 4 - 1]
@@ -427,7 +428,7 @@ usb_fe_axis_tx #(.AUX_BUS_TX(AUX_BUS_TX), .ULTRA_SCALE(ULTRA_SCALE)) usb_fe_axis
     .cnffifo_data(axistx_cnffifo_data),
     .cnffifo_ready(axistx_cnffifo_ready),
 
-    // TODO EP0 control IF for MCU handling
+    // Endpoint configuration lookup (ROM-based, controlled by host software)
     .ep_addr(axistx_ep_addr),
     .cfg_ep_ramoffset(axistx_ep_data[EP_CFG_WIDTH - 1 : MAX_EPSZ_WIDTH - 2 + (RAM_WIDTH - RAM_PARAGRAPH_WIDTH - 1)]),
     .cfg_ep_fifozsz(axistx_ep_data[MAX_EPSZ_WIDTH - 2 + (RAM_WIDTH - RAM_PARAGRAPH_WIDTH - 1) - 1: MAX_EPSZ_WIDTH - 2]),
@@ -462,7 +463,7 @@ usb_fe_axis_rx #(.AUX_BUS_RX(AUX_BUS_RX), .ULTRA_SCALE(ULTRA_SCALE)) usb_fe_axis
     .cnffifo_data(axisrx_cnffifo_data),
     .cnffifo_ready(axisrx_cnffifo_ready),
 
-    // TODO EP0 control IF for MCU handling
+    // Endpoint configuration lookup (ROM-based, controlled by host software)
     .ep_addr(axisrx_ep_addr),
     .cfg_ep_ramoffset(axisrx_ep_data[EP_CFG_WIDTH - 1 : MAX_EPSZ_WIDTH - 2 + (RAM_WIDTH - RAM_PARAGRAPH_WIDTH - 1)]),
     .cfg_ep_fifozsz(axisrx_ep_data[MAX_EPSZ_WIDTH - 2 + (RAM_WIDTH - RAM_PARAGRAPH_WIDTH - 1) - 1: MAX_EPSZ_WIDTH - 2]),

@@ -18,8 +18,9 @@ module dma_tx_pcie #(
 
     output core_ready,
 
-    // for data credits calculations
-    // TODO: add proper interface
+    // Data credits interface for flow control
+    // s_consume_ram_addr: Current consumer read position in RAM (byte address >> 8)
+    // Used to calculate available FIFO space and prevent overflow
     input   [RAM_ADDR_WIDTH:8]            s_consume_ram_addr,
     output                                fifo_full,
     output  [RAM_ADDR_WIDTH:8]            fifo_used,

@@ -5,14 +5,22 @@
 // USDR PROJECT
 // CLEAN
 //
-// Simple Single and Dual port memory primitive optimized for xilinx 7s and us 
-// TODO: add initializaton parameters!!!
+// Simple Single and Dual port memory primitive optimized for xilinx 7s and us
 //
 module ram_sxp #(
     parameter DATA_WIDTH  = 6,
     parameter ADDR_WIDTH  = 5,
     parameter ULTRA_SCALE = 0,
-    parameter MODE_SDP    = 1
+    parameter MODE_SDP    = 1,
+    // Initialization parameters for RAM content (per port, up to 8 ports depending on primitive)
+    parameter [63:0] INIT_A = 64'h0000000000000000,
+    parameter [63:0] INIT_B = 64'h0000000000000000,
+    parameter [63:0] INIT_C = 64'h0000000000000000,
+    parameter [63:0] INIT_D = 64'h0000000000000000,
+    parameter [63:0] INIT_E = 64'h0000000000000000,
+    parameter [63:0] INIT_F = 64'h0000000000000000,
+    parameter [63:0] INIT_G = 64'h0000000000000000,
+    parameter [63:0] INIT_H = 64'h0000000000000000
 )(
    input                   wclk,
    input                   we,
@@ -54,10 +62,10 @@ for (i = 0; i < COUNT; i=i+1) begin
         assign do[SLICE_BITS*i+7:SLICE_BITS*i+6] = dextra;
     end
     RAM32M #(
-        .INIT_A(64'h0000000000000000), // Initial contents of A Port
-        .INIT_B(64'h0000000000000000), // Initial contents of B Port
-        .INIT_C(64'h0000000000000000), // Initial contents of C Port
-        .INIT_D(64'h0000000000000000)  // Initial contents of D Port
+        .INIT_A(INIT_A), // Initial contents of A Port
+        .INIT_B(INIT_B), // Initial contents of B Port
+        .INIT_C(INIT_C), // Initial contents of C Port
+        .INIT_D(INIT_D)  // Initial contents of D Port
     ) RAM32X6SDP (
         .DOA(do[SLICE_BITS*i+1:SLICE_BITS*i+0]),
         .DOB(do[SLICE_BITS*i+3:SLICE_BITS*i+2]),
@@ -83,14 +91,14 @@ for (i = 0; i < COUNT; i=i+1) begin
         assign do[SLICE_BITS*i+15:SLICE_BITS*i+14] = dextra;
     end
     RAM32M16 #(
-        .INIT_A(64'h0000000000000000), // Initial contents of A Port
-        .INIT_B(64'h0000000000000000), // Initial contents of B Port
-        .INIT_C(64'h0000000000000000), // Initial contents of C Port
-        .INIT_D(64'h0000000000000000), // Initial contents of D Port
-        .INIT_E(64'h0000000000000000), // Initial contents of E Port
-        .INIT_F(64'h0000000000000000), // Initial contents of F Port
-        .INIT_G(64'h0000000000000000), // Initial contents of G Port
-        .INIT_H(64'h0000000000000000)  // Initial contents of H Port
+        .INIT_A(INIT_A), // Initial contents of A Port
+        .INIT_B(INIT_B), // Initial contents of B Port
+        .INIT_C(INIT_C), // Initial contents of C Port
+        .INIT_D(INIT_D), // Initial contents of D Port
+        .INIT_E(INIT_E), // Initial contents of E Port
+        .INIT_F(INIT_F), // Initial contents of F Port
+        .INIT_G(INIT_G), // Initial contents of G Port
+        .INIT_H(INIT_H)  // Initial contents of H Port
     ) RAM32X14SDP (
         .DOA(do[SLICE_BITS*i+1:SLICE_BITS*i+0]),
         .DOB(do[SLICE_BITS*i+3:SLICE_BITS*i+2]),
@@ -128,10 +136,10 @@ for (i = 0; i < COUNT; i=i+1) begin
         assign do[SLICE_BITS*i+3] = dextra;
     end
     RAM64M #(
-        .INIT_A(64'h0000000000000000), // Initial contents of A Port
-        .INIT_B(64'h0000000000000000), // Initial contents of B Port
-        .INIT_C(64'h0000000000000000), // Initial contents of C Port
-        .INIT_D(64'h0000000000000000)  // Initial contents of D Port
+        .INIT_A(INIT_A), // Initial contents of A Port
+        .INIT_B(INIT_B), // Initial contents of B Port
+        .INIT_C(INIT_C), // Initial contents of C Port
+        .INIT_D(INIT_D)  // Initial contents of D Port
     ) RAM64X3SDP (
         .DOA(do[SLICE_BITS*i+0]),
         .DOB(do[SLICE_BITS*i+1]),
@@ -157,14 +165,14 @@ for (i = 0; i < COUNT; i=i+1) begin
         assign do[SLICE_BITS*i+7] = dextra;
     end
     RAM64M8 #(
-        .INIT_A(64'h0000000000000000), // Initial contents of A Port
-        .INIT_B(64'h0000000000000000), // Initial contents of B Port
-        .INIT_C(64'h0000000000000000), // Initial contents of C Port
-        .INIT_D(64'h0000000000000000), // Initial contents of D Port
-        .INIT_E(64'h0000000000000000), // Initial contents of E Port
-        .INIT_F(64'h0000000000000000), // Initial contents of F Port
-        .INIT_G(64'h0000000000000000), // Initial contents of G Port
-        .INIT_H(64'h0000000000000000)  // Initial contents of H Port
+        .INIT_A(INIT_A), // Initial contents of A Port
+        .INIT_B(INIT_B), // Initial contents of B Port
+        .INIT_C(INIT_C), // Initial contents of C Port
+        .INIT_D(INIT_D), // Initial contents of D Port
+        .INIT_E(INIT_E), // Initial contents of E Port
+        .INIT_F(INIT_F), // Initial contents of F Port
+        .INIT_G(INIT_G), // Initial contents of G Port
+        .INIT_H(INIT_H)  // Initial contents of H Port
     ) RAM64X7SDP (
         .DOA(do[SLICE_BITS*i+0]),
         .DOB(do[SLICE_BITS*i+1]),

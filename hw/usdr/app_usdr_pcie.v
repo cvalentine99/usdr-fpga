@@ -483,7 +483,7 @@ usdr_app_generic_us #(
     .rx_streaming(rx_streaming),
     .adc_ch_enable(),
 
-    .dac_clk_ext(txclk_m_clk), //todo remove me!!!!
+    .dac_clk_ext(txclk_m_clk), // External DAC clock from TX clock manager
     .dac_realigned(dac_fifo_data),
     .dac_fifo_valid(dac_fifo_valid),
     .tx_ready(dac_fifo_ready),

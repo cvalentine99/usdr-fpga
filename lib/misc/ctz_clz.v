@@ -5,9 +5,11 @@
 // USDR PROJECT
 // CLEAN
 //
-// TODO: Add optimization for high order numbers
+// Count Trailing Zeros (CTZ) / Count Leading Zeros (CLZ) module
+// Uses flat priority encoder - efficient for synthesis on FPGAs up to 64 bits
+// For wider bit widths (>64), consider hierarchical implementation
 //
-// If all is none return bit count
+// If all bits are zero, returns BITS-1 (or 0 if ZERO_IF_NONE=1)
 //
 module ctz_clz #(
     parameter BITS = 32,

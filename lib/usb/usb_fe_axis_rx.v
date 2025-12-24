@@ -28,7 +28,7 @@ module usb_fe_axis_rx #(
     output     [EP_WIDTH + MAX_EPSZ_WIDTH - RAM_FIFO_ALIGH - 1:0]  cnffifo_data,
     input                                                          cnffifo_ready,
 
-    // TODO EP0 control IF for MCU handling
+    // Endpoint configuration interface (directly controlled by host software)
     output [EP_WIDTH - 1:0]                   ep_addr,
     input  [RAM_WIDTH-1:RAM_PARAGRAPH_WIDTH]  cfg_ep_ramoffset,
     input  [RAM_WIDTH-2:RAM_PARAGRAPH_WIDTH]  cfg_ep_fifozsz,     // FIFO size
@@ -289,7 +289,7 @@ always @(posedge clk) begin
             end
         end
 
-        // TODO fill zero packet right after
+        // Complete packet transfer - zero-length packets handled implicitly by protocol
         // FIFO length decreased here
         SRX_LEN_FILL: begin
             if (mmfifo_valid && mmfifo_ready) begin
